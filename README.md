@@ -4,6 +4,8 @@ A Claude Code plugin for picking up exactly where you left off — every session
 
 Adds a small, opinionated set of project docs (`HANDOFF.md`, `SESSION_LOG.md`, `LESSONS.md`, `DECISIONS.md`, `GOTCHAS.md`, `BACKLOG.md`) and the skills + slash commands that maintain them as a rhythm. Designed so Claude Code can re-orient in a project in under a minute, without you re-explaining context you already explained yesterday.
 
+The plugin treats context as a budgeted resource. `CLAUDE.md` is the only doc the harness loads into every turn (capped at ≤300 tokens by default), and the rest of the bundle is read on demand. Run `/claude-session-rhythm:context:audit` to measure what's actually costing you.
+
 ## Why?
 
 Claude Code sessions die. Context windows compact. You switch projects, take overnight breaks, spawn a Conductor worktree for a parallel agent. Without disciplined state files, you re-onboard Claude from scratch every single time — and the things you learned last week quietly evaporate.
@@ -57,6 +59,7 @@ All commands are namespaced. Type `/` in Claude Code and they'll autocomplete wi
 | `/claude-session-rhythm:decision:add` | Append a lightweight ADR entry to `DECISIONS.md`. |
 | `/claude-session-rhythm:docs:init` | Scaffold the Session Rhythm doc bundle in this project — `LESSONS.md`, `SESSION_LOG.md`, `HANDOFF.md`, `DECISIONS.md`, `BACKLOG.md`, `GOTCHAS.md`, and a project-level `CLAUDE.md` if missing. Confirms before writing; never overwrites. |
 | `/claude-session-rhythm:docs:audit` | Audit doc-bundle coverage across a directory of projects — shows which of the seven standard docs each project has and what's missing. Read-only. |
+| `/claude-session-rhythm:context:audit` | Audit per-turn token cost of this project's doc bundle against a 7-rule rubric. Flags budget breaches, auto-load hazards, and the highest-leverage trims. Read-only. |
 
 ## Skills
 
@@ -73,6 +76,7 @@ The commands above are thin wrappers around skills. The skills also trigger proa
 | `gotchas-add` | Capture a gotcha — symptom + fix — to project `GOTCHAS.md`. |
 | `decision-record` | Capture the *why* of a structural choice. |
 | `docs-init` | Scaffold the seven-file doc bundle (`CLAUDE`, `LESSONS`, `SESSION_LOG`, `HANDOFF`, `DECISIONS`, `BACKLOG`, `GOTCHAS`) in a new or existing project. |
+| `context-audit` | Measure per-turn token cost of the doc bundle against a 7-rule rubric (token budgets, reference rate, resident vs on-demand, git-derivable state, section density, no duplication, fail loud). Read-only. |
 
 Full triggering criteria and process are in each skill's `SKILL.md`.
 

@@ -11,6 +11,13 @@ Captures project state in a single, current HANDOFF.md. Unlike SESSION_LOG.md (h
 
 This skill has **two modes**. Default to FULL unless the user explicitly asks for "quick." If unsure, ask once: "Full handoff or quick?"
 
+### Token budget
+
+- **FULL ≤500 tokens** (~350 words). If it won't fit, that's the signal — promote detail into a SESSION_LOG entry or a LESSONS entry and link from HANDOFF instead of inlining.
+- **QUICK ≤100 tokens** (5 lines).
+- Breach is a smell, not a hard wall: write what's load-bearing, flag the breach explicitly to the user if you exceed.
+- HANDOFF.md is on-demand — it's read by `handoff-resume`, not auto-loaded. **Do NOT wire HANDOFF.md into project CLAUDE.md as an always-read file.** That converts a one-time read into a per-turn tax. (Run `/claude-session-rhythm:context:audit` to measure.)
+
 ### FULL mode
 
 1. **Gather state.** Pull from:
@@ -21,14 +28,14 @@ This skill has **two modes**. Default to FULL unless the user explicitly asks fo
    - Whether the dev server is running
    - Open Conductor worktrees, if applicable
 
-2. **Write HANDOFF.md** using this template:
+2. **Write HANDOFF.md** using this template. Branch / last commit / uncommitted diff are derivable from git — keep them only if they materially change how the next agent orients (e.g., the branch name encodes intent). Otherwise drop and let the resume command re-derive.
 
 ```
 # Handoff — [YYYY-MM-DD HH:MM]
 
 **Project:** [name]
-**Branch:** [branch name]
-**Last commit:** [hash] — [message]
+**Branch:** [branch name]              <!-- optional; `git branch --show-current` re-derives -->
+**Last commit:** [hash] — [message]    <!-- optional; `git log -1 --oneline` re-derives -->
 
 ## Current focus
 [One paragraph: what's the active task and where it stands]
@@ -50,7 +57,7 @@ This skill has **two modes**. Default to FULL unless the user explicitly asks fo
 - Last test result: [passing / failing / not run]
 
 ## Uncommitted changes
-[Diff summary or "(none)"]
+[One-line summary or "(none)". Do NOT paste the diff — `git diff` re-derives it.]
 
 ## Next steps (in order)
 1. 
@@ -94,6 +101,8 @@ Five lines. No "what works," no "what's broken," no detailed file paths. If the 
 - Written for a stranger who knows the project but not today's session
 - Honest about what's broken — broken things are MORE important to flag than working things
 - **Failed approaches are mandatory** — even "(none)" is better than skipping the section. The whole point is preventing the next agent from rerunning the same dead ends.
+- **If a section would be empty, drop it** — except Failed approaches, which is mandatory even when `(none)`. Empty placeholder sections are dead weight (Rule 5 of `/claude-session-rhythm:context:audit`).
+- **Don't inline what `git` already knows.** Branch name, commit hash, full diff — drop in favor of the resume command. Save the tokens for what isn't derivable.
 
 ## Quality checklist
 
@@ -103,3 +112,5 @@ Five lines. No "what works," no "what's broken," no detailed file paths. If the 
 - [ ] Failed approaches section is filled in (even with "(none)")
 - [ ] Date+time stamped at top
 - [ ] OVERWROTE previous handoff, did not append
+- [ ] FULL fits in ≤500 tokens (~350 words); QUICK fits in ≤100 tokens. If not, content belongs in SESSION_LOG / LESSONS — link, don't inline.
+- [ ] No git-derivable state pasted inline (branch / commit hash / full diff) unless it materially changes orientation

@@ -57,4 +57,4 @@ Triggered by: "wrap session," "end session," "we're done," etc.
 - [ ] Date format is ISO (YYYY-MM-DD)
 - [ ] Each section has at least one bullet OR explicit "(none)" — never blank
 - [ ] No conversation transcripts — distill to wins/blockers/next
-- [ ] Entry stays ≤ 15 lines
+- [ ] Entry stays ≤ 15 lines (~80 tokens). SESSION_LOG grows for the life of the project; per-entry discipline keeps the file scannable. Audit with `/claude-session-rhythm:context:audit`.

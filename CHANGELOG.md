@@ -4,6 +4,48 @@ All notable changes to claude-session-rhythm are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
 versioning follows [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.0] — 2026-05-25
+
+### Added
+- **`context-audit` skill + `/claude-session-rhythm:context:audit` command** —
+  read-only audit of the doc bundle's per-turn token cost against an explicit
+  7-rule rubric. Reports per-doc token estimates (chars ÷ 4 heuristic), flags
+  budget breaches with exact overage, runs an auto-load-hazard grep against
+  `CLAUDE.md` and `.claude/settings.json`, and surfaces the top 3–5
+  highest-leverage trim recommendations tagged by rule number. Offers to invoke
+  `/claude-session-rhythm:handoff` afterwards if HANDOFF.md breaches budget;
+  does not auto-invoke. New `context/` command namespace.
+- **Explicit token budgets in `handoff` and `docs-init` skill templates.**
+  HANDOFF.md FULL ≤500 tokens, QUICK ≤100 tokens. Project CLAUDE.md ≤300 tokens
+  (it's the only bundle doc the harness loads every turn). Per-entry SESSION_LOG
+  guidance clarified to ~80 tokens (existing 15-line cap re-framed in token terms).
+
+### Changed
+- **`handoff/SKILL.md`** — added Token Budget subsection under `## Process`;
+  added Voice lines about dropping empty sections (except Failed approaches,
+  which remains mandatory) and not inlining git-derivable state (branch, commit
+  hash, full diff); two new quality-checklist items; explicit warning against
+  wiring HANDOFF.md into project CLAUDE.md as an always-read file.
+- **`docs-init/SKILL.md`** — CLAUDE.md template guidance now states the
+  300-token cap explicitly (replaces the older "under 60 lines"); HANDOFF.md
+  scaffold now carries inline budget comments; auto-load-discipline note added
+  (the six non-CLAUDE docs are on-demand only).
+- Plugin manifest description updated to reflect 10 skills + 13 commands and
+  the measurable-token-budget framing.
+
+### Notes
+- The 7-rule rubric blends `/Users/caleb/Code/calebs-templates/12-rule-CLAUDE.md`
+  (rules #3, #5, #6, #7, #12) with ccmd.dev's per-line-reference-rate framing
+  and a resident-vs-on-demand principle from context engineering. Provenance
+  documented in `DECISIONS.md` so the next maintainer doesn't re-derive it.
+- Token estimate uses `chars ÷ 4` — fast, ~10% accurate, no SDK dependency.
+  Swap to a real tokenizer if the heuristic misleads.
+- This release is **additive, not breaking**. Existing handoff invocations
+  still work; the only behavioral difference is that generated HANDOFF.md files
+  now flag budget breaches explicitly. Existing CLAUDE.md / HANDOFF.md files
+  are untouched until you run `/claude-session-rhythm:context:audit` and decide
+  what to trim.
+
 ## [1.1.0] — 2026-05-12
 
 ### Added

@@ -59,6 +59,9 @@ Compact record of focused work sessions. Newest at the top.
 
 State snapshot. Overwritten each time — only the LATEST handoff lives here.
 
+<!-- Budget: FULL ≤500 tokens, QUICK ≤100 tokens. Audit with /claude-session-rhythm:context:audit. -->
+<!-- On-demand only — do NOT wire into CLAUDE.md as an always-read file. -->
+
 (Run the `handoff` skill to populate.)
 ```
 
@@ -104,7 +107,9 @@ Minimal project-level template. Defer to the global `~/.claude/CLAUDE.md` for pe
 - Project-specific conventions (one section)
 - Pointer to GOTCHAS.md
 
-Keep under 60 lines.
+**Token budget: ≤300 tokens** (~60 lines / 220 words). CLAUDE.md is the only doc-bundle file the harness loads into *every* turn, so every line here pays N×turns. Anything beyond tech stack / run commands / project conventions / GOTCHAS pointer belongs in `~/.claude/CLAUDE.md` (personal global) or a referenced doc — not here. Audit with `/claude-session-rhythm:context:audit`.
+
+**Auto-load discipline.** The six other bundle docs (HANDOFF, SESSION_LOG, LESSONS, DECISIONS, GOTCHAS, BACKLOG) are on-demand only. Do NOT add instructions like "always read HANDOFF.md at session start" inside CLAUDE.md — that pins them resident every turn and inverts the design.
 
 ## Quality checklist
 
