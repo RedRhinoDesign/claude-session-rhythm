@@ -13,14 +13,17 @@ The lighter cousin of `handoff-resume`. Where `handoff-resume` reads a deliberat
 
 2. **Read the most recent entry** (top of file). Also scan the prior 1-2 entries for context if the most recent is thin.
 
-3. **Summarize back to the user.** Three short sections:
+3. **Read BACKLOG.md's open items, read-only.** If it exists, scan all four buckets (Now / Next / Later / Blocked) for unchecked `- [ ]` lines, skipping placeholder text like "_(none)_" or "_(empty...)_". This is what's deliberately deferred, independent of what the last session happened to log.
+
+4. **Summarize back to the user in plain language.** Four short parts:
    - **Last session focus:** one sentence
    - **What shipped / what's open:** condensed bullets
-   - **Next session pickup:** what the previous entry said to start with
+   - **Backlog:** open items by bucket, plain language (e.g. "2 things queued for Next, nothing blocked") — omit any empty bucket entirely
+   - **One next action:** the single most important thing to start with. Default to what the session log's own pickup notes said; only lead with a backlog item instead if something's sitting in **Now**, or the pickup notes are empty/thin.
 
-4. **Offer to start a new session entry** via the `session-log` skill in start mode. Don't auto-start — let the user confirm.
+5. **Offer to start a new session entry** via the `session-log` skill in start mode. Don't auto-start — let the user confirm.
 
-5. **Surface anything stale.** If the last entry is more than 7 days old, mention it: "It's been [N] days — want to do a quick state check before diving back in?"
+6. **Surface anything stale.** If the last entry is more than 7 days old, mention it: "It's been [N] days — want to do a quick state check before diving back in?"
 
 ## Voice
 
@@ -31,11 +34,13 @@ The lighter cousin of `handoff-resume`. Where `handoff-resume` reads a deliberat
 ## Quality checklist
 
 - [ ] Read the most recent entry fully
-- [ ] Summary fits in ≤ 6 lines
+- [ ] Read BACKLOG.md's open items (all four buckets), read-only
+- [ ] Summary fits in ≤ 8 lines
+- [ ] Ended with exactly one next action, not a list
 - [ ] Flagged staleness if >7 days
 - [ ] Offered to start new session entry, didn't auto-start
 - [ ] Recommended `handoff-resume` if HANDOFF.md was also present
-- [ ] Did NOT modify SESSION_LOG.md
+- [ ] Did NOT modify SESSION_LOG.md or BACKLOG.md
 
 ## Example output
 
@@ -45,7 +50,10 @@ Last session: 2026-05-07 (2 days ago)
 Focus: Auto-import feature from third-party API
 Shipped: OAuth working, raw data fetch returning results
 Open: Need to map external IDs to internal IDs
-Next pickup (per the log): "Start with the ID mapping function in src/lib/import.ts"
 
-Want me to start a new session entry and dive into the mapping function?
+Backlog: 2 things queued for Next (announcement prep, rate-limit handling), nothing in Now or Blocked.
+
+Next action: map external IDs to internal IDs in src/lib/import.ts (per the last session log entry — nothing in backlog is more urgent).
+
+Want me to start a new session entry and dive in?
 ```

@@ -43,7 +43,8 @@ Triggered by: "wrap session," "end session," "we're done," etc.
    - **Next session pickup:** 1–3 bullets of where to start next time
 4. Add **Ended:** [HH:MM] to the entry.
 5. Show the completed entry. After approval, save it.
-6. **Cross-link**: if entries were also added to LESSONS.md or DECISIONS.md during this session, mention them: "See also: LESSONS.md, DECISIONS.md".
+6. **Promote deferred work.** If **Blocked / open questions** or **Next session pickup** contains anything genuinely deferred (not just the obvious immediate next step), run the `backlog-promote` skill on those items — it dedupes against BACKLOG.md before writing, so re-wrapping the same open item across sessions doesn't pile up duplicates.
+7. **Cross-link**: if entries were also added to LESSONS.md, DECISIONS.md, or BACKLOG.md during this session, mention them: "See also: LESSONS.md, DECISIONS.md, BACKLOG.md".
 
 ## Voice
 

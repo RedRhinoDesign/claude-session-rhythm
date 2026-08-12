@@ -28,18 +28,24 @@ Print a workflow-organized guide to the installed session-rhythm skills and comm
   /claude-session-rhythm:session:resume   — when no HANDOFF.md but SESSION_LOG.md exists: catch up from the last session entry
   /claude-session-rhythm:session:start    — open a new SESSION_LOG entry for this session
 
-## CAPTURING — Mid-session insights, decisions, lessons
+## CAPTURING — Mid-session insights, decisions, lessons, gotchas
   /claude-session-rhythm:lessons:add      — when something surprised you, frustrated you, or finally clicked
+  /claude-session-rhythm:gotchas:add      — when something bit you and you finally found the fix (symptom -> fix, not principle -> apply)
   /claude-session-rhythm:decision:add     — when you land on a structural or architectural choice worth preserving
 
 ## WRAPPING UP — Before a break, context switch, or parallel agent spawn
   /claude-session-rhythm:handoff:create   — full state snapshot: what works, what's broken, what failed, next step
   /claude-session-rhythm:handoff:quick    — 5-line minimal snapshot for short breaks
   /claude-session-rhythm:session:end      — close the current SESSION_LOG entry
+  /claude-session-rhythm:backlog:promote  — carry deferred/open items into BACKLOG.md with a dedupe check (session:end and handoff:create already offer this automatically — run it directly for an ad hoc "track this")
 
 ## RESUMING — Picking up after a break
   /claude-session-rhythm:handoff:resume   — reads HANDOFF.md and gets you back to productive work fast
   /claude-session-rhythm:session:resume   — reads the latest SESSION_LOG entry if no HANDOFF.md
+
+## MAINTENANCE — Periodic checks, not part of the daily rhythm
+  /claude-session-rhythm:docs:audit       — across a directory of projects: which have the doc bundle, which are missing pieces
+  /claude-session-rhythm:context:audit    — this project's doc bundle: per-turn token cost against a 7-rule budget rubric
 
 ---
 Tip: type / in Claude Code to see all commands. This guide shows the rhythm, not the inventory.

@@ -8,3 +8,6 @@ BACKLOG.md
 DECISIONS.md
 LESSONS.md
 GOTCHAS.md
+
+# Claude Code personal settings
+.claude/settings.local.json

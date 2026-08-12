@@ -76,9 +76,11 @@ cd ~/Code/[project]
 
 3. **Save it,** overwriting any existing HANDOFF.md.
 
-4. **If a Conductor worktree is being created**: offer to copy this handoff into the new worktree's `.conductor/HANDOFF.md` so the parallel agent starts with full context.
+4. **Promote deferred work.** If **Next steps** contains anything genuinely deferred beyond the single immediate next action (item 1 is usually that immediate action — items 2+ are the more likely candidates), run the `backlog-promote` skill on those items. It dedupes against BACKLOG.md before writing, so the same open item surviving across multiple handoffs doesn't pile up duplicates.
 
-5. **Confirm:** "Handoff saved. Resume command at the top of HANDOFF.md."
+5. **If a Conductor worktree is being created**: offer to copy this handoff into the new worktree's `.conductor/HANDOFF.md` so the parallel agent starts with full context.
+
+6. **Confirm:** "Handoff saved. Resume command at the top of HANDOFF.md."
 
 ### QUICK mode
 
@@ -93,7 +95,7 @@ For minor wraps (under 30 min away, simple state). Same file (HANDOFF.md), much 
 **Resume with:** `[one command]`
 ```
 
-Five lines. No "what works," no "what's broken," no detailed file paths. If the situation needs more, it's not actually a quick handoff — switch to FULL.
+Five lines. No "what works," no "what's broken," no detailed file paths. If the situation needs more, it's not actually a quick handoff — switch to FULL. QUICK's single **Next step** is the immediate action itself, not a deferred-work list — skip `backlog-promote` here; it only applies to FULL mode's **Next steps**.
 
 ## Voice
 
@@ -114,3 +116,4 @@ Five lines. No "what works," no "what's broken," no detailed file paths. If the 
 - [ ] OVERWROTE previous handoff, did not append
 - [ ] FULL fits in ≤500 tokens (~350 words); QUICK fits in ≤100 tokens. If not, content belongs in SESSION_LOG / LESSONS — link, don't inline.
 - [ ] No git-derivable state pasted inline (branch / commit hash / full diff) unless it materially changes orientation
+- [ ] FULL mode: genuinely deferred Next-steps items routed through `backlog-promote` (QUICK mode skips this — its Next step is a single immediate action, not a deferred list)

@@ -1,6 +1,6 @@
 # claude-session-rhythm
 
-A Claude Code plugin providing 9 session management skills and slash commands for maintaining project rhythm across sessions, context switches, and parallel agents.
+A Claude Code plugin providing 11 session management skills and slash commands for maintaining project rhythm across sessions, context switches, and parallel agents.
 
 ## Structure
 

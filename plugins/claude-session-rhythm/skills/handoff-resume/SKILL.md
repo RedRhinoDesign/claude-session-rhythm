@@ -19,14 +19,17 @@ The inverse of the `handoff` skill. Where `handoff` writes state, this reads sta
    - Is the latest commit the same hash, or has work happened since?
    - If drift detected, flag it: "The handoff says branch X but you're on Y" — let the user decide whether to switch or override.
 
-4. **Summarize back to the user.** Three short sections:
+4. **Read BACKLOG.md's open items, read-only.** If it exists, scan all four buckets (Now / Next / Later / Blocked) for unchecked `- [ ]` lines, skipping placeholder text like "_(none)_" or "_(empty...)_".
+
+5. **Summarize back to the user in plain language.** Four short parts:
    - **Goal:** one sentence on what we were working toward
    - **Where it stands:** what's working, what's broken, what failed approaches to avoid
-   - **Next step:** the single most important thing to do first
+   - **Backlog:** open items by bucket, plain language (e.g. "1 thing queued for Next, nothing blocked") — omit any empty bucket entirely
+   - **One next action:** the single most important thing to do first. Default to HANDOFF's own stated next step; only lead with a backlog item instead if something's sitting in **Now**, or HANDOFF's next steps are empty.
 
-5. **Offer to run the resume commands.** If HANDOFF.md has a `Run to resume working state` block (e.g., `cd ~/Code/x && npm run dev`), offer to execute it. Always confirm before running.
+6. **Offer to run the resume commands.** If HANDOFF.md has a `Run to resume working state` block (e.g., `cd ~/Code/x && npm run dev`), offer to execute it. Always confirm before running.
 
-6. **Hand control to the user.** End with: "Ready when you are. Want to start with [first next step], or pivot?"
+7. **Hand control to the user.** End with: "Ready when you are. Want to start with [the one next action], or pivot?"
 
 ## Voice
 
@@ -39,10 +42,12 @@ The inverse of the `handoff` skill. Where `handoff` writes state, this reads sta
 
 - [ ] Read the entire HANDOFF.md, not just the top
 - [ ] Performed drift check between handoff and current state
-- [ ] Summary fits in ≤ 8 lines
+- [ ] Read BACKLOG.md's open items (all four buckets), read-only
+- [ ] Summary fits in ≤ 10 lines
+- [ ] Ended with exactly one next action, not a list
 - [ ] Failed approaches surfaced explicitly
 - [ ] Asked before running any resume commands
-- [ ] Did NOT modify HANDOFF.md (that's `handoff` skill's job)
+- [ ] Did NOT modify HANDOFF.md or BACKLOG.md (writing is `handoff` and `backlog-promote`'s job respectively)
 
 ## Example output
 
@@ -57,7 +62,9 @@ Where it stands:
   ❌ Webhook handler returning 401 — signature verification failing
   ⚠️ Don't retry: tried regenerating webhook secret in Stripe dashboard, made it worse
 
-Next step: debug webhook signature mismatch in src/api/stripe-webhook.ts:34.
+Backlog: 1 thing queued for Next (rate-limit handling), nothing in Now or Blocked.
+
+Next action: debug webhook signature mismatch in src/api/stripe-webhook.ts:34 (more urgent than anything in backlog).
 
 Branch matches (feature/checkout). No drift.
 

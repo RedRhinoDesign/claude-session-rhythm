@@ -59,6 +59,7 @@ All commands are namespaced. Type `/` in Claude Code and they'll autocomplete wi
 | `/claude-session-rhythm:decision:add` | Append a lightweight ADR entry to `DECISIONS.md`. |
 | `/claude-session-rhythm:docs:init` | Scaffold the Session Rhythm doc bundle in this project — `LESSONS.md`, `SESSION_LOG.md`, `HANDOFF.md`, `DECISIONS.md`, `BACKLOG.md`, `GOTCHAS.md`, and a project-level `CLAUDE.md` if missing. Confirms before writing; never overwrites. |
 | `/claude-session-rhythm:docs:audit` | Audit doc-bundle coverage across a directory of projects — shows which of the seven standard docs each project has and what's missing. Read-only. |
+| `/claude-session-rhythm:backlog:promote` | Promote deferred/open work into `BACKLOG.md` with a dedupe check first — skips anything already tracked instead of creating a duplicate row. |
 | `/claude-session-rhythm:context:audit` | Audit per-turn token cost of this project's doc bundle against a 7-rule rubric. Flags budget breaches, auto-load hazards, and the highest-leverage trims. Read-only. |
 
 ## Skills
@@ -76,6 +77,7 @@ The commands above are thin wrappers around skills. The skills also trigger proa
 | `gotchas-add` | Capture a gotcha — symptom + fix — to project `GOTCHAS.md`. |
 | `decision-record` | Capture the *why* of a structural choice. |
 | `docs-init` | Scaffold the seven-file doc bundle (`CLAUDE`, `LESSONS`, `SESSION_LOG`, `HANDOFF`, `DECISIONS`, `BACKLOG`, `GOTCHAS`) in a new or existing project. |
+| `backlog-promote` | The only place `BACKLOG.md` gets written — dedupe-checks a deferred item against existing open rows before appending, so re-wrapping the same open item across sessions never creates a duplicate. |
 | `context-audit` | Measure per-turn token cost of the doc bundle against a 7-rule rubric (token budgets, reference rate, resident vs on-demand, git-derivable state, section density, no duplication, fail loud). Read-only. |
 
 Full triggering criteria and process are in each skill's `SKILL.md`.
@@ -223,6 +225,7 @@ A few choices that are deliberate, not accidental:
 - Command namespaces: match the folder name. `plugins/claude-session-rhythm/commands/session/start.md` → `/claude-session-rhythm:session:start`.
 - Skill `description:` frontmatter shows up in Claude Code autocomplete — keep it specific and concrete.
 - Slash commands are intentionally thin — most logic lives in the skill they invoke.
+- **Adding a command is a required stop at `/claude-session-rhythm:session:guide`** (`commands/session/guide.md`) in the same release. It's the one place users go to discover the rhythm, not autocomplete — three releases in a row (v1.1.0's `gotchas:add`, v1.2.0's `context:audit`, and `docs:audit`) shipped without it before this was caught and backfilled in v1.3.0.
 
 The plugin manifest at `plugins/claude-session-rhythm/.claude-plugin/plugin.json` is spec-pure metadata-only — it does *not* enumerate skill or command names. Skills and commands are auto-discovered from their folders. If you add or remove a command, you don't need to touch the manifest.
 

@@ -4,6 +4,43 @@ All notable changes to claude-session-rhythm are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
 versioning follows [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## [1.3.0] — 2026-08-11
+
+### Added
+- **`backlog-promote` skill + `/claude-session-rhythm:backlog:promote` command** —
+  the only place this bundle writes `BACKLOG.md`. Dedupe-checks a deferred
+  item's title (source/date tag stripped) against every unchecked `- [ ]`
+  line across all four buckets, case-insensitive and paraphrase-aware, before
+  appending — skips instead of creating a duplicate row if a match exists.
+  Read-back after every write confirms it landed. New `backlog/` command
+  namespace.
+
+### Changed
+- **`session-log/SKILL.md`** — End mode adds a step that runs
+  `backlog-promote` on genuinely deferred "Blocked / open questions" /
+  "Next session pickup" items before the entry is saved.
+- **`handoff/SKILL.md`** — FULL mode adds the same `backlog-promote` step for
+  deferred `Next steps` items (item 1 is usually the immediate action; items
+  2+ are the more likely candidates). QUICK mode explicitly skips this — its
+  single `Next step` is an immediate action, not a deferred list.
+- **`session-resume/SKILL.md`** and **`handoff-resume/SKILL.md`** — both now
+  read `BACKLOG.md`'s open items (read-only, all four buckets) as part of
+  orientation, and end their summary with exactly one next action in plain
+  language instead of just relaying the source doc's own next-step text.
+- Plugin manifest description updated to reflect 11 skills + 14 commands and
+  the new dedupe-checked backlog promotion path.
+- Project `CLAUDE.md` skill count corrected to match.
+
+### Notes
+- Closes the "captured but never surfaced" gap: `BACKLOG.md` previously had
+  no skill writing to it and no skill reading from it — items only landed
+  there via manual editing. It's now both populated (deduped) and surfaced
+  (at session/handoff resume) automatically.
+- This release is **additive, not breaking**. Existing `session-log` and
+  `handoff` invocations still work; the only behavioral difference is the
+  new backlog-promote step at close, and the new Backlog section in resume
+  summaries.
+
 ## [1.2.0] — 2026-05-25
 
 ### Added
