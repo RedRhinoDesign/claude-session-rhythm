@@ -4,6 +4,33 @@ All notable changes to claude-session-rhythm are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
 versioning follows [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## [1.4.0] — 2026-08-11
+
+### Added
+- **Stale BACKLOG.md flagging in `session-resume` and `handoff-resume`.**
+  Both skills already read `BACKLOG.md`'s open items read-only during
+  orientation; they now also check each unchecked item's trailing
+  `(source, YYYY-MM-DD)` tag (written by `backlog-promote`) against
+  today's date and mention anything roughly two weeks (14+ days) old in
+  plain language (e.g. "1 item has been open about three weeks"), closing
+  with a one-line offer to close or re-scope it. This is a plain-language
+  nudge, not a precise cutoff — a day either way doesn't matter. Untagged
+  lines (items predating `backlog-promote`, or added by hand) are always
+  treated as unknown age: never flagged, never guessed, never rewritten.
+
+### Notes
+- No new skill or command. Both skills' existing BACKLOG.md read step is
+  extended in place — skill/command counts stay at 11 + 14.
+- Fully read-only, verified against a scratch copy of the real
+  `BACKLOG.md`: a synthetic item tagged ~30 days back flagged correctly,
+  the real untagged "Announcement prep" line was left alone (not flagged,
+  not rewritten), and the scratch file was byte-identical before and
+  after the check.
+- This release is **additive, not breaking**. Existing `session-resume`
+  and `handoff-resume` invocations still work; the only behavioral
+  difference is the new staleness clause in the Backlog line, present
+  only when an item actually qualifies.
+
 ## [1.3.0] — 2026-08-11
 
 ### Added

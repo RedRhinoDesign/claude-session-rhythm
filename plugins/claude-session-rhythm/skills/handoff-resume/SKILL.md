@@ -20,12 +20,13 @@ The inverse of the `handoff` skill. Where `handoff` writes state, this reads sta
    - If drift detected, flag it: "The handoff says branch X but you're on Y" — let the user decide whether to switch or override.
 
 4. **Read BACKLOG.md's open items, read-only.** If it exists, scan all four buckets (Now / Next / Later / Blocked) for unchecked `- [ ]` lines, skipping placeholder text like "_(none)_" or "_(empty...)_".
+   - Check each item for a trailing `(source, YYYY-MM-DD)` tag and compare it to today's date — roughly, not exactly. About two weeks (14+ days) old counts as stale. No tag means unknown age: never flag it, never guess a date, never rewrite the line.
 
 5. **Summarize back to the user in plain language.** Four short parts:
    - **Goal:** one sentence on what we were working toward
    - **Where it stands:** what's working, what's broken, what failed approaches to avoid
-   - **Backlog:** open items by bucket, plain language (e.g. "1 thing queued for Next, nothing blocked") — omit any empty bucket entirely
-   - **One next action:** the single most important thing to do first. Default to HANDOFF's own stated next step; only lead with a backlog item instead if something's sitting in **Now**, or HANDOFF's next steps are empty.
+   - **Backlog:** open items by bucket, plain language (e.g. "1 thing queued for Next, nothing blocked") — omit any empty bucket entirely. If anything's stale, name it with its rough age and close with a one-line offer to close or re-scope it — informational, never the next action.
+   - **One next action:** the single most important thing to do first. Default to HANDOFF's own stated next step; only lead with a backlog item instead if something's sitting in **Now**, or HANDOFF's next steps are empty. A stale flag never overrides this.
 
 6. **Offer to run the resume commands.** If HANDOFF.md has a `Run to resume working state` block (e.g., `cd ~/Code/x && npm run dev`), offer to execute it. Always confirm before running.
 
@@ -43,6 +44,7 @@ The inverse of the `handoff` skill. Where `handoff` writes state, this reads sta
 - [ ] Read the entire HANDOFF.md, not just the top
 - [ ] Performed drift check between handoff and current state
 - [ ] Read BACKLOG.md's open items (all four buckets), read-only
+- [ ] Flagged backlog items open ~14+ days by name; left untagged items alone
 - [ ] Summary fits in ≤ 10 lines
 - [ ] Ended with exactly one next action, not a list
 - [ ] Failed approaches surfaced explicitly

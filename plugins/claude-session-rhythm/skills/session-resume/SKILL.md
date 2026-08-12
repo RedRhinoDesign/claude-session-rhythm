@@ -14,12 +14,13 @@ The lighter cousin of `handoff-resume`. Where `handoff-resume` reads a deliberat
 2. **Read the most recent entry** (top of file). Also scan the prior 1-2 entries for context if the most recent is thin.
 
 3. **Read BACKLOG.md's open items, read-only.** If it exists, scan all four buckets (Now / Next / Later / Blocked) for unchecked `- [ ]` lines, skipping placeholder text like "_(none)_" or "_(empty...)_". This is what's deliberately deferred, independent of what the last session happened to log.
+   - Check each item for a trailing `(source, YYYY-MM-DD)` tag and compare it to today's date — roughly, not exactly. About two weeks (14+ days) old counts as stale. No tag means unknown age: never flag it, never guess a date, never rewrite the line.
 
 4. **Summarize back to the user in plain language.** Four short parts:
    - **Last session focus:** one sentence
    - **What shipped / what's open:** condensed bullets
-   - **Backlog:** open items by bucket, plain language (e.g. "2 things queued for Next, nothing blocked") — omit any empty bucket entirely
-   - **One next action:** the single most important thing to start with. Default to what the session log's own pickup notes said; only lead with a backlog item instead if something's sitting in **Now**, or the pickup notes are empty/thin.
+   - **Backlog:** open items by bucket, plain language (e.g. "2 things queued for Next, nothing blocked") — omit any empty bucket entirely. If anything's stale, name it with its rough age and close with a one-line offer to close or re-scope it — informational, never the next action.
+   - **One next action:** the single most important thing to start with. Default to what the session log's own pickup notes said; only lead with a backlog item instead if something's sitting in **Now**, or the pickup notes are empty/thin. A stale flag never overrides this.
 
 5. **Offer to start a new session entry** via the `session-log` skill in start mode. Don't auto-start — let the user confirm.
 
@@ -35,6 +36,7 @@ The lighter cousin of `handoff-resume`. Where `handoff-resume` reads a deliberat
 
 - [ ] Read the most recent entry fully
 - [ ] Read BACKLOG.md's open items (all four buckets), read-only
+- [ ] Flagged backlog items open ~14+ days by name; left untagged items alone
 - [ ] Summary fits in ≤ 8 lines
 - [ ] Ended with exactly one next action, not a list
 - [ ] Flagged staleness if >7 days

@@ -133,7 +133,7 @@ Open Claude Code in the project. If `HANDOFF.md` exists, Claude will proactively
 /claude-session-rhythm:handoff:resume
 ```
 
-This reads the handoff, drift-checks against the current working tree, surfaces failed approaches loudly, and asks before running any resume commands.
+This reads the handoff, drift-checks against the current working tree, surfaces failed approaches loudly, and asks before running any resume commands. Both `handoff-resume` and `session-resume` also flag any `BACKLOG.md` item open roughly two weeks or more (based on its `backlog-promote` date tag) as part of the orientation summary — items without a date tag are left alone, and neither skill ever edits `BACKLOG.md`.
 
 ## What the files look like
 
