@@ -32,7 +32,7 @@ These are the checks the audit runs. Each finding cites the rule by number.
 
 7. **Fail loud on breach.** Report exact token count, exact section name, exact rule violated. No softening, no "could be tighter." Either it's under budget or it isn't.
 
-Rule provenance: rules 1, 3, 5, 6, 7 lift the load-bearing parts of `/Users/caleb/Code/calebs-templates/12-rule-CLAUDE.md` (rules #6, #3, #7, #12 respectively). Rule 2 is the ccmd.dev reference-rate framing. Rule 4 is rule #5 from the same template ("if code can answer, code answers") applied to documentation.
+Rule provenance: rules 1, 3, 5, 6, 7 lift the load-bearing parts of a private 12-rule CLAUDE.md template (rules #6, #3, #7, #12 respectively). Rule 2 is the ccmd.dev reference-rate framing. Rule 4 is rule #5 from the same template ("if code can answer, code answers") applied to documentation.
 
 ## Process
 

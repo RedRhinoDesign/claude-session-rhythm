@@ -98,7 +98,7 @@ versioning follows [SemVer](https://semver.org/spec/v2.0.0.html).
   the measurable-token-budget framing.
 
 ### Notes
-- The 7-rule rubric blends `/Users/caleb/Code/calebs-templates/12-rule-CLAUDE.md`
+- The 7-rule rubric blends a private 12-rule CLAUDE.md template
   (rules #3, #5, #6, #7, #12) with ccmd.dev's per-line-reference-rate framing
   and a resident-vs-on-demand principle from context engineering. Provenance
   documented in `DECISIONS.md` so the next maintainer doesn't re-derive it.
