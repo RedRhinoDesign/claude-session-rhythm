@@ -40,12 +40,19 @@ in general, X" — it's a lesson, use `lessons-add` instead.
    it, and why it's non-obvious (what wrong hypothesis it invites).
 
    **Fix:** specific steps to escape — not "be aware," actual escape route.
+   Hook words: <3–6 words a person would type when this trap matters>
+   Retire when: <a checkable condition, e.g. "script X checks for Y" or "tool Z is removed">
 
    ---
    ```
 
    Include verbatim error messages when they exist — they're what
    the searcher's future-self will be googling.
+
+   Every entry ends with the two lines `Hook words:` and `Retire when:`.
+   Hook words are what a prompt hook matches on to surface the gotcha.
+   Retire when is a condition a later cleanup can check mechanically
+   (a grep, a file that exists, a version) — not "when it stops mattering."
 
 4. **Insert at the top** (just under the header, above the most
    recent existing entry). Show the diff before saving.
@@ -77,6 +84,8 @@ install; `/plugin update` doesn't invalidate that in-session.
 **Fix:** Fully quit Claude Code (`pkill -f claude` or `⌘Q`), open a
 fresh terminal, launch Claude Code, then run `/plugin update <name>`.
 Don't retry in the original session — it'll keep being a no-op.
+Hook words: plugin update not applying
+Retire when: /plugin update applies changes without a restart
 
 ---
 ```
@@ -97,6 +106,7 @@ it's a real generalizable insight, it belongs in LESSONS.md.)
 - [ ] Specific symptom present (verbatim error / observable behavior)
 - [ ] Surface symptom comes first — that's the search trigger
 - [ ] **Fix:** line actually escapes the trap (not just "be aware")
+- [ ] Ends with `Hook words:` (3–6 words) and `Retire when:` (checkable)
 - [ ] Date is ISO format (YYYY-MM-DD)
 - [ ] One trap per entry
 - [ ] Inserted at top, not bottom

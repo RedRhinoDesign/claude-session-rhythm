@@ -4,6 +4,14 @@ All notable changes to claude-session-rhythm are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
 versioning follows [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## [1.5.0] — 2026-12-14
+
+### Changed
+- **`gotchas-add` entries now end with `Hook words:` and `Retire when:`.**
+  The command and skill both require the two lines, so a prompt hook can
+  match on hook words and the next cleanup can retire entries by a
+  checkable condition instead of by judgment.
+
 ## [1.4.0] — 2026-08-11
 
 ### Added

@@ -8,7 +8,7 @@
       "name": "claude-session-rhythm",
       "source": "./plugins/claude-session-rhythm",
       "description": "Session management for Claude Code: 11 skills + 14 slash commands that maintain a project doc bundle (HANDOFF, SESSION_LOG, LESSONS, DECISIONS, BACKLOG, GOTCHAS), a cross-project lessons knowledge base, a dedupe-checked backlog promotion path with stale-item flagging at resume, and a 7-rule context-cost audit — so Claude picks up exactly where it left off across breaks, context switches, and parallel agents, on a measurable token budget.",
-      "version": "1.4.0",
+      "version": "1.5.0",
       "author": {
         "name": "Caleb Joye"
       },
