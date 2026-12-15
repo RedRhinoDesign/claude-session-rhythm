@@ -11,3 +11,6 @@ GOTCHAS.md
 
 # Claude Code personal settings
 .claude/settings.local.json
+
+# Harness log (personal; local only, decided 2026-12-14)
+docs/harness-log/
