@@ -2,6 +2,8 @@
 
 A Claude Code plugin providing 11 session management skills and slash commands for maintaining project rhythm across sessions, context switches, and parallel agents.
 
+Sibling system: this plugin is the Claude Code side of Session Rhythm. A separate Cowork side uses the same skill names but stores everything in Notion. Skills here read and write repo files only. Don't mix the two.
+
 ## Structure
 
 This repo is both a marketplace and a single-plugin catalog (canonical Anthropic layout, cf. `agent-sdk-dev`).
